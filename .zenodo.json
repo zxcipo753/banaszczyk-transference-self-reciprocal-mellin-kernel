@@ -1,0 +1,37 @@
+{
+  "title": "A self-reciprocal Mellin\u2013Fourier kernel for lattice transference and Gaussian smoothing",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "version": "1.0.0",
+  "publication_date": "2026-12-18",
+  "creators": [
+    {
+      "name": "Wu, Peiwei",
+      "orcid": "0009-0008-3096-1669",
+      "affiliations": []
+    },
+    {
+      "name": "Peng, Qian",
+      "orcid": "0009-0009-2486-2485",
+      "affiliations": []
+    }
+  ],
+  "description": "A positive, strictly decreasing radial Fourier fixed point yields simultaneous bounds on the covering radius and the last successive minimum of a Euclidean lattice multiplied by the shortest length in its dual. The explicit upper envelopes divided by the rank n tend to 1/\u03c0\u00b2 with error O(n^(-1/3)). A uniform count of lattice points at every radius gives an upper envelope tending to 1/\u03c0 for the fixed-error smoothing parameter multiplied by the dual minimum and divided by \u221an. A Mellin strip inequality identifies the sharp asymptotic obstruction for the full integrated-overlap criterion. A finite harmonic construction bounds both transference products by 0.10341463 n at rank 16,384. A second-moment argument bounds the joint total variation distance for discrete Gaussian residues with optional noisy linear labels.",
+  "keywords": [
+    "Euclidean lattices",
+    "transference inequalities",
+    "Mellin transform",
+    "Fourier analysis",
+    "covering radius",
+    "successive minima",
+    "Gaussian smoothing"
+  ],
+  "license": "MIT",
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/zxcipo753/banaszczyk-transference-self-reciprocal-mellin-kernel",
+      "scheme": "url",
+      "relation": "isSupplementedBy"
+    }
+  ]
+}

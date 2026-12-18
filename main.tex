@@ -1,0 +1,1546 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,includefoot,footskip=24pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks,unicode]{hyperref}
+\hypersetup{pdftitle={A self-reciprocal Mellin--Fourier kernel for lattice transference and Gaussian smoothing},pdfauthor={Peiwei Wu and Qian Peng}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\M}{\mathcal M}
+\newcommand{\F}{\mathcal F}
+\newcommand{\D}{\mathcal D}
+\newcommand{\B}{\mathrm B}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ind}{\mathbf 1}
+\DeclareMathOperator{\TV}{TV}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\clubpenalty=6000
+\widowpenalty=6000
+\title{A self-reciprocal Mellin--Fourier kernel for\\[2pt] lattice transference and Gaussian smoothing}
+\author{Peiwei Wu \and Qian Peng\thanks{Corresponding author. \href{mailto:qianpeng@student.unimelb.edu.au}{qianpeng@student.unimelb.edu.au}.}}
+\date{December 18, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For every Euclidean lattice $L$ of rank $n$ we bound both
+$\mu(L)\lambda_1(L^*)$ and $\lambda_n(L)\lambda_1(L^*)$ by
+$(\pi^{-2}+O(n^{-1/3}))n$. The proof constructs a positive, strictly
+decreasing radial function fixed by Fourier transformation. A difference
+of dilates controls every translate; a directional finite difference
+forces the short vectors to span. The same function bounds the number
+of lattice points at every radius and gives a fixed-error smoothing
+bound $(\pi^{-1}+O(n^{-1/3}))\sqrt n/\lambda_1(L^*)$. These constants
+are limits of explicit upper bounds, not asserted optima over lattices.
+We isolate a sharp asymptotic obstruction for a criterion that charges
+the entire Fourier overlap. A separate finite-dimensional construction
+bounds both products by $0.10341463\,n$ at $n=16\,384$. We also give
+a total variation guarantee for residues of discrete Gaussian samples,
+with or without a noisy linear label.
+\end{abstract}
+
+\section{Two endpoints of Euclidean transference}
+
+Let $L$ be a full lattice in its $n$-dimensional Euclidean span. Write
+$D=L^*=\{w:\langle w,x\rangle\in\Z\text{ for all }x\in L\}$,
+$\lambda=\lambda_1(D)$ and $\det L$ for the covolume. The $j$th
+successive minimum $\lambda_j(L)$ is the least radius of a closed ball
+about zero containing $j$ independent lattice vectors. The covering
+radius $\mu(L)$ is the maximum distance to $L$, equivalently the least
+radius of a ball about zero meeting every translate of $L$. Thus a
+covering proof must handle arbitrary translations, whereas a spanning
+proof must detect a point outside each hyperplane through zero.
+
+Put $a=n/2$, $V_n=\pi^a/\Gamma(1+a)$ and $\kappa=\tfrac12\log(2e/\pi)$.
+Logarithms are natural unless marked otherwise. For the nonzero count
+$N_D(t)=\#\{w\in D:0<|w|\le t\}$ define
+\[
+ G_n=\sup_{\lambda=1,\ t\ge1}\frac{N_D(t)^{1/n}}t,\qquad
+ T_n=\sup_L\frac{\lambda}{n}\max\{\mu(L),\lambda_n(L)\}.
+\]
+The norm is length, not squared length. The replacement
+$(D,L)\mapsto(D/\lambda,\lambda L)$ preserves duality and both products.
+For $\eps>0$ define the smoothing parameter by
+\[
+ \eta_\eps(L)=\inf\Big\{s>0:\sum_{0\ne w\in D}e^{-\pi s^2|w|^2}\le\eps\Big\}.
+\]
+
+\begin{theorem}[Uniform envelopes]\label{thm:main}
+For every fixed $\eps>0$,
+\begin{equation}\label{eq:limits}
+ \limsup_n G_n\le\sqrt{2e/\pi},\qquad
+ \limsup_n T_n\le\frac1{\pi^2},\qquad
+ \limsup_n\sup_L\frac{\lambda\eta_\eps(L)}{\sqrt n}\le\frac1\pi .
+\end{equation}
+More precisely, for $n\ge10^{15}$ take
+\[
+ \delta=1000n^{-1/3},\qquad g_n=e^{\kappa+6\delta},\qquad
+ B_n=\pi^{-2}e^{8\delta}.
+\]
+Below this threshold put $g_n=B_n=+\infty$. For $n\ge2$ put
+$p=\max\{3,\lceil\sqrt n/3\rceil\}$, $R_0=\mu$ and $R_1=\lambda_n$.
+For $i=0,1$ one has
+\begin{equation}\label{eq:uniform}
+ \lambda R_i(L)\le\min\left\{\frac1\pi
+ \sqrt{\frac{2p}{2p-1}(a+i)(a+i+2p)},\ nB_n\right\},\qquad
+ G_n\le\min\{3,g_n\}.
+\end{equation}
+In rank one the products are $1/2$ and $1$, respectively, and $G_1=2$.
+The smoothing envelope is $\sqrt{Q_n(\eps;\min\{3,g_n\})/(\pi n)}$
+in the normalization of \eqref{eq:limits}, with $Q_n$ in \eqref{eq:mass}.
+\end{theorem}
+
+The exact limits of the displayed transference and fixed-error smoothing
+envelopes are $1/\pi^2=0.101321183642\ldots$ and
+$1/\pi=0.318309886183\ldots$, respectively. In particular they are
+strictly below $0.101321183643$ and $0.318309886184$. We do not assert
+that the lattice suprema converge, much less that they attain these
+limits. Spanning does not mean generating the lattice over $\Z$;
+we obtain no such coefficient for intermediate pairs of minima.
+
+\begin{table}[ht]
+\centering
+\caption{Strict ceilings from the large-rank formulas, uniform from each indicated rank onward.}\label{tab:large}
+\begin{tabular}{@{}rrr@{}}
+\toprule
+Starting rank & $G_n$ & $T_n$ \\
+\midrule
+$10^{15}$ & 1.396835 & 0.109760 \\
+$10^{18}$ & 1.323406 & 0.102136 \\
+$10^{21}$ & 1.316279 & 0.101403 \\
+$10^{24}$ & 1.315569 & 0.101330 \\
+$10^{27}$ & 1.315498 & 0.101322 \\
+$10^{45}$ & 1.315489247 & 0.101321183644 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{How the two radii enter.}
+In units where $\lambda=1$, the test changes sign at a radius
+$S\sim\sqrt n/\pi$. We need a second scale, also asymptotic to
+$\sqrt n/\pi$, to make the total contribution of nonzero frequencies
+small even after a short translation in frequency. Their product is the
+transference radius. Sections~\ref{sec:pair}--\ref{sec:poisson} prove
+these estimates with just one varying parameter $\delta$. The high
+cutoff keeps the inversion error uniform. Section~\ref{sec:strip}
+identifies a limitation of an integrated criterion, and
+Section~\ref{sec:finite} gives independent finite-rank bounds. The
+Gaussian conclusions in Sections~\ref{sec:smoothing} and~\ref{sec:public}
+use the count, not the transference inequality.
+
+\subsection{Related work: theorem-by-theorem comparison}\label{sec:related}
+
+\paragraph{Paired minima and covering.}
+Banaszczyk \cite[pp.~626--627, Theorems (2.1) and (2.2)]{B93} proves
+for every rank
+\[
+ \lambda_j(L)\lambda_{n-j+1}(L^*)\le n\quad(1\le j\le n),
+ \qquad \mu(L)\lambda_1(L^*)\le n/2.
+\]
+For the second inequality interchange the primal and dual lattices in
+his statement. His remarks after (2.3), p.~633, give
+$n(1+O(n^{-1/2}))/(2\pi)$ for \emph{both} quantities. This is an
+asymptotic estimate; his first theorem has wider scope in $j$ than ours.
+The opposite Fourier phase in that paper has no effect on radial tests.
+The lower benchmark $n(1+o(1))/(2\pi e)$ discussed there illustrates the
+gap left by \eqref{eq:limits}.
+
+\paragraph{Gaussian transference.}
+Aggarwal and Stephens-Davidowitz \cite[Theorems 1.1--1.2, (4), (6)--(8)]{AS19}
+use $T_n$ for \emph{covering alone}. In their binary notation
+$2^{\beta_n}=G_n$, including the exclusion of zero. Their covering
+coefficient is bounded by $G_n/(2\pi\sqrt e)+o(1)$; the exponent
+$0.401+o(1)$ gives $2^{0.401}/(2\pi\sqrt e)=0.12746352\ldots$,
+reported as $0.1275$. Their Theorem~3.1 credits the Gaussian mass
+estimate to \cite[Lemma 4.2]{ADRS}; Corollary~3.2 uses a fixed
+nonzero mass budget of $1/2$. The width factor $G_n/\sqrt{2\pi e}$
+is multiplied by the Gaussian radius factor $1/\sqrt{2\pi}$. No
+$\lambda_n$ conclusion at that coefficient is stated there.
+
+\paragraph{Counting at all radii and its implications.}
+Kominers \cite[Theorem 1]{K26} treats shortest contacts. Hhan, Kim,
+Kim and Laarhoven \cite[Proposition 1.1, (1.2), Theorem A.1]{HHKL26}
+state the uniform centered count, not just a contact bound. In our notation
+their November 2026 preprint gives
+\[
+ \log_2 G_n\le\tfrac12\log_2(2e/\pi)+o(1)=0.3955994557\ldots+o(1).
+\]
+Their Appendix A uses \cite{O26,K26} on a bounded interval of squared
+radii and Gaussian dilation to extend the estimate. Combining this
+count with \cite{AS19} gives the covering coefficient
+$1/(\pi\sqrt{2\pi})=0.126987271868\ldots$ and the smoothing coefficient
+$1/\pi$ at fixed error (changing the fixed budget has no leading cost).
+These are deductions, not quoted theorems of \cite{HHKL26}; $0.126987$
+is a truncation, not an upper rounding. We do not claim a new counting
+exponent or priority for this smoothing constant. We prove the count
+directly with excess log growth at most $6\delta$ and give finite bounds
+for variable error, including exponentially small budgets.
+
+\paragraph{The common Mellin potential.}
+The sphere-packing linear program of Cohn and Elkies \cite{CE} uses
+opposite sign requirements in space and frequency. In \cite[Ch.~1,
+Theorems 1.1, 1.2 and 4.1]{O26} the limiting sign radius in the
+corresponding construction is $\sqrt n/\pi$. The overlap here is
+algebraic. In the notation of that chapter, (32) and (36), put
+\[
+ H_*(u)=-\int_0^\infty\frac{e^{-2s}}{2s^2\cosh s}
+        (\cosh(su)-1)\dd s .
+\]
+Substitution $v=2s$ in the definition of $B$ in Section~\ref{sec:pair}
+gives $B''(z)=-\int_0^\infty e^{-2s}\cosh((2z-1)s)/\cosh s\dd s$.
+Both the value and first derivative vanish at $1/2$, so
+\[
+ B(z)=H_*(2z-1)/2,\qquad nB(z)=(n/2)H_*(2z-1).
+\]
+This is the \emph{ideal} potential, not either regularized function.
+In \cite[Ch.~1, (38)--(44), Lemma 4.8 and Corollary 4.9]{O26}
+truncation, compensating shells and polynomial multipliers produce a
+Schwartz Fourier pair with different signs and a uniform $o_\eps(1)$
+relative saddle error at fixed $\eps$. We use a quadratic correction,
+two rational poles and a signed inversion with absolute errors. The
+resulting positive decreasing self-pair has a power tail, hence is
+\emph{not} Schwartz. An explicit Gaussian regularization in
+Section~\ref{sec:regular} gives a positive, strictly decreasing,
+self-reciprocal radial Schwartz kernel with the same usable dilation
+estimates. Only then do we introduce a sign change by subtraction.
+
+\paragraph{A positive-kernel precedent.}
+Miller and Stephens-Davidowitz \cite[(1.4), (2.2), Theorems 2.3 and 2.16]{MS}
+already give covering from a positive Fourier pair. For the ball $K$
+of radius $S$, their quantity is
+$\nu_f(K)=\inf_{0<u\le1}\sup_{x\notin K} f(x)/(u^n f(ux))$.
+Take $u=e^{-\delta}$ and use the positive $f$ of \eqref{eq:tail}.
+This gives $\nu_f(K)\le(11/4)e^{-nb\delta}$, also for $\widehat f=f$.
+Thus $2\nu_f(K)+\nu_{\widehat f}(K)<1$, giving $\lambda\mu(L)\le S^2$.
+The decay exponent $nh>n$ suffices for their hypotheses. This argument
+uses $f$, not the signed difference of dilates. It neither constructs
+$f$ nor provides the directional conclusion for spanning.
+
+\subsection{What the earlier saddle estimates would imply}
+
+We spell out a further inference to distinguish a new proof from a new
+limiting profile. This paragraph and the next two are a comparison
+only. The signs in \cite[Ch.~1, Theorem 4.1]{O26} alone would not
+control an absolute sum on a shifted dual lattice. Suppose one uses in
+addition the estimates in the \emph{proof} of its Lemma~4.8.
+Write $\nu=n/2$, $u_0=1+\eps/4$, $R=e^{v(u_0)}$ and
+$F_\pm=f_\pm$ in that paper's notation, with $\widehat F_-=F_+$ and
+$F_\pm(0)=C>0$. For $s=e^{v(u)}\ge R$, the saddle lower bound for
+$-F_-(s)$ is a common positive prefactor times at least a constant
+multiple of $|P_-(iu)|/\sqrt{\nu V(u)}$. In the same integral for
+$F_+(bs)$, $b\ge1$, the extra factor is
+$b^{-\nu(1+u)}e^{i\nu T\log b}$. The Gaussian bound at the saddle
+and the integrated \emph{absolute} tail estimates on both ranges of
+$u$ in that proof bound the remaining integral by
+$O_\eps(|P_+(iu)|/\sqrt{\nu V(u)})$. The quotient of polynomial
+moduli is bounded on $[u_0,\infty)$ by (39) there: the denominator
+does not vanish and the degrees agree. Consequently one obtains
+\[
+ 0<F_+(bs)\le C_\eps b^{-\nu(1+u_0)}[-F_-(s)]\quad(s\ge R,\ b\ge1).
+\]
+The signed asymptotic (70) by itself would not justify this step.
+
+For $\lambda=1$, Poisson summation gives
+$\sum_{w\in D\setminus\{0\}}-F_-(R|w|)\le C$. For fixed
+$0<\tau<1/2$ take $r=R(1+\tau)/(1-\tau)$. If $|h|\le\tau$, then
+$r|w+h|\ge(1+\tau)R|w|$ for $w\ne0$. Hence the corresponding sum of
+$F_+(r|w+h|)$ is $o(C)$ uniformly. Applying Poisson to $F_-(\cdot/r)$
+on translates gives covering within $rR$.
+
+For spanning one also needs a small central subtraction. With the
+actual even, smooth shell potential $H$ there and $u=-1+\eta$ for
+small fixed $\eta>0$, (42), (44), (70)--(71) there give
+\[
+ \nu^{-1}\log\frac{F_+(e^{v(u)})}{C}
+ =H(u)-H(1)-\eta H'(u)-\eta/2+o(1)
+ =-\eta/2+O_\eps(\eta^2)+o(1).
+\]
+Indeed $\log\Gamma(m)-m\psi(m)=-m+o(\nu)$ at $m=\nu\eta/2$,
+where $\psi=(\log\Gamma)'$. Also $e^{v(u)}/r=O_\eps(\sqrt\eta)$.
+Choose $|h|=e^{v(u)}/r\le\tau$ in each direction. Multiplication by
+$1-\cos(2\pi h\cdot x)$ now leaves central mass $r^n(C-o(C))$ and
+absolute error $o(r^nC)$, as in Section~\ref{sec:poisson}. This would
+give spanning within $rR$ too. Taking $n\to\infty$ first and then
+$\eps,\tau\to0$ gives the same leading coefficient. This is an extra
+argument, not a transference theorem stated in \cite{O26}.
+
+\paragraph{Logical scope.}
+The proofs of our results are self-contained. We use only standard
+analysis and linear algebra as background. No assertion from an
+unrefereed preprint, in particular none
+of the 2026 results just discussed, is a premise. The contribution is
+the explicit monotone Fourier fixed point, the simultaneous quantitative
+argument for the two endpoints, and the obstruction and finite estimates
+below. The sampling result concerns distributions, not computational
+hardness.
+
+\section{A radial Fourier fixed point}\label{sec:pair}
+
+\subsection{The Mellin normalization in every dimension}
+Use $\widehat P(w)=\int_{\R^n}P(x)e^{-2\pi i x\cdot w}\dd x$.
+We use the same symbol for a radial function and its profile. For every
+$n\ge1$ put
+\[
+ d=\sqrt{a/(\pi e)},\qquad
+ \M P(z)=\int_\R P(d e^y)e^{nzy}\dd y,
+ \qquad W_{\rm G}(z)=(a/e)^{-az}\Gamma(az).
+\]
+The unit Gaussian has Mellin transform $W_{\rm G}(z)/2$. Ordinary
+Fourier inversion in $y$ recovers $P(d e^y)$ on a line $\Re z=x$ as
+$\frac n{2\pi}\int_\R\M P(x+it)e^{-n(x+it)y}\dd t$ whenever the
+tilted profile and its transform are integrable and the profile is continuous.
+
+\begin{lemma}\label{lem:mellin}
+For any radial Schwartz function $P$ on $\R^n$ and $0<\Re z<1$,
+\begin{equation}\label{eq:reflection}
+ \M\widehat P(z)=\frac{W_{\rm G}(z)}{W_{\rm G}(1-z)}\M P(1-z).
+\end{equation}
+The formula also holds on any open substrip on which $P,\widehat P$
+are continuous, $P\in L^1$, and the two indicated Mellin integrals
+converge absolutely.
+\end{lemma}
+\begin{proof}
+The transform of $e^{-\pi t|x|^2}$ is $t^{-a}e^{-\pi|w|^2/t}$:
+in one dimension differentiation and integration by parts give the
+first-order equation with value $t^{-1/2}$ at zero; take products.
+For real $0<z<1$ multiply
+\[
+ \int\widehat P(w)e^{-\pi t|w|^2}\dd w
+ =t^{-a}\int P(x)e^{-\pi |x|^2/t}\dd x
+\]
+by $t^{a(1-z)-1}$ and integrate over $t>0$. Substitution $t\mapsto1/t$
+on the right yields the weights
+$\pi^{-a(1-z)}\Gamma(a(1-z))|w|^{-n(1-z)}$ and
+$\pi^{-az}\Gamma(az)|x|^{-nz}$, respectively. Absolute convergence
+with these weights justifies each interchange. The radial integrals
+contribute $nV_n d^{nz}$ and $nV_n d^{n(1-z)}$ times the respective
+Mellin transforms. Canceling and using $\pi d^2=a/e$ gives
+\eqref{eq:reflection}; holomorphy gives the complex assertion.
+\end{proof}
+
+\subsection{The symmetric correction and the two poles}
+
+From here through Section~\ref{sec:poisson} let $n\ge10^{15}$ and use
+\[
+ \delta=1000n^{-1/3}\le 0.01,\qquad b=\delta/16,\qquad h=1+b,
+ \qquad k=10^{10}.
+\]
+Define $B$ on $-1<\Re z<2$ by $B(1/2)=B'(1/2)=0$ and
+\[
+ B''(z)=-\frac12\int_0^\infty
+ \frac{e^{-(1+z)v}+e^{-(2-z)v}}{1+e^{-v}}\dd v,
+ \qquad B_\delta(z)=B(z)+\delta(z-1/2)^2.
+\]
+Local uniform convergence gives holomorphy; the initial conditions
+give $B(1-z)=B(z)$. Define $H(y)=f(d e^y)$ by inversion of
+\begin{equation}\label{eq:pair}
+ W_\delta(z)=W_{\rm G}(z)e^{nB_\delta(z)},\qquad
+ \M f(z)=\frac{W_\delta(z)}{(z+b)(h-z)},\qquad 0<\Re z<h.
+\end{equation}
+The function is real by conjugation. On closed substrips of the domain
+of $B$, twice integrating $B''$ vertically bounds the change in real
+part by a constant times
+\[
+ \int_0^\infty\min\{2,t^2v^2/2\}e^{-cv}\frac{\dd v}{v^2}
+ =O(1+|t|)\qquad(c>0).
+\]
+The quadratic therefore gives Gaussian decay in $t=\Im z$ at infinity,
+even after polynomial multiplication. For gamma use its integral on
+positive lines and recurrence elsewhere away from poles. Hence horizontal
+segments vanish and all contour shifts below also apply to any fixed
+number of $y$-derivatives.
+
+Moving right to $h<\beta<2$ subtracts the residue at $h$, giving
+\[
+ H(y)=\frac{nW_\delta(h)}{h+b}e^{-nhy}+O(e^{-n\beta y})
+ \qquad(y\to+\infty).
+\]
+Moving left to $-3/(2a)>-b$ crosses just $0,-1/a$, giving
+\[
+ f(t)=f(0)+c_2t^2+O(t^3),\qquad
+ f(0)=\frac{n e^{nB_\delta(0)}}{abh}\qquad(t\downarrow0).
+\]
+The remainders obey the same estimates under Euler derivatives. These
+facts justify the forward transform in \eqref{eq:pair} by Fourier
+inversion on each tilted line. In particular $f$ and its first two
+derivatives are integrable and $\widehat f(w)=O((1+|w|)^{-2})$.
+Apply Lemma~\ref{lem:mellin} first on $0<n\Re z<2$. The factors
+apart from $W_{\rm G}$ are invariant under $z\mapsto1-z$, so
+$\M\widehat f=\M f$ there. Fourier uniqueness in $y$ and continuity
+give $\widehat f=f$ everywhere, including zero. In particular
+$\int f=nV_nd^n\M f(1)=f(0)$. This does not assume positivity.
+
+\subsection{The scale selected by the correction}
+For $0<x<2$ set $\Phi(x)=x\log x/2+B(x)$. Then
+\begin{equation}\label{eq:scale}
+ \Phi''(x)=\frac12\int_0^\infty
+ \frac{e^{-xv}-e^{-(2-x)v}}{1+e^{-v}}\dd v,\qquad
+ \Phi'(1)=\frac12-\frac12\log(\pi/2)=\kappa .
+\end{equation}
+Indeed $1/(2x)$ cancels one exponential after taking a common
+denominator. Integrating $B''$ from $1/2$ to $1$ gives
+\[
+ -2B'(1)=\int_0^\infty\frac{e^{-v}-e^{-2v}}{v(1+e^{-v})}\dd v
+ =\sum_{j\ge1}\log\frac{(2j)^2}{(2j-1)(2j+1)}.
+\]
+To see the last identity expand in nonnegative terms
+$e^{-(2j-1)v}(1-e^{-v})^2/v$ and integrate each difference of
+exponentials divided by $v$ by varying its rate. The product is Wallis's:
+for $I_m=\int_0^{\pi/2}\sin^m t\dd t$, integration by parts gives
+$I_m=(m-1)I_{m-2}/m$ and $I_{2j+1}/I_{2j}\to1$ by squeezing between
+consecutive even indices. Thus $d e^\kappa=\sqrt n/\pi$.
+
+\section{Uniform inversion of a signed density}\label{sec:tilt}
+
+The symmetry in \eqref{eq:pair} does not control the sign of its
+inverse. We temporarily remove the first $k$ gamma poles and estimate
+every exponential tilt in an interval containing the two poles needed
+in the next section. Set
+\[
+ M(z)=\Gamma(k+az)(a/e)^{-az}e^{nB_\delta(z)},\quad
+ \mathcal L=\log M,\quad I=[-k/(2a),1+2b],\quad J=[-1/a,h].
+\]
+Take the branch real on $I$. It exists on a neighborhood of the strip:
+$k+a\Re z\ge k/2$ on the strip and gamma has no zeros.
+Let $K(y)$ be the inverse of $M$ in the variable $y$ as in
+Section~\ref{sec:pair}. Moving a little beyond either endpoint of $I$
+proves integrability of $e^{nxy}K(y)$ for all $x\in I$. Write
+\[
+ c=k/a,\quad p=x+c,\quad m_x=\mathcal L'(x)/n,\quad
+ \sigma_x^2=\mathcal L''(x),\qquad u=\frac{ny-\mathcal L'(x)}{\sigma_x}.
+\]
+The variance parameter is positive, as shown below. Define a real signed
+density $P_x(u)\dd u=e^{nxy}K(y)\dd y/M(x)$. It integrates to one and
+\[
+ \int e^{isu}P_x(u)\dd u=
+ e^{-is\mathcal L'(x)/\sigma_x}\frac{M(x+is/\sigma_x)}{M(x)}.
+\]
+
+\begin{lemma}[Two error norms]\label{lem:tilt}
+For $\varphi(u)=(2\pi)^{-1/2}e^{-u^2/2}$,
+\begin{equation}\label{eq:inversion}
+ \sup_u|P_x(u)-\varphi(u)|<0.001\quad(x\in I),\qquad
+ \int_\R |P_x-\varphi|<0.03\quad(x\in J).
+\end{equation}
+\end{lemma}
+
+\subsection{Curvature and decay on vertical lines}
+Put
+\[
+ D_x(v)=\frac{v/a}{1-e^{-v/a}}e^{-pv}
+ -\frac{e^{-(1+x)v}+e^{-(2-x)v}}{1+e^{-v}}.
+\]
+Then $\sigma_x^2=2n\delta+a\int_0^\infty D_x(v)\dd v$ and
+\begin{equation}\label{eq:vertical}
+ \log\left|\frac{M(x+it)}{M(x)}\right|
+ =-n\delta t^2-a\int_0^\infty(1-\cos(tv))D_x(v)\frac{\dd v}{v^2}.
+\end{equation}
+For the gamma contribution use
+$\psi'(s)=\sum_{j\ge0}(s+j)^{-2}$ for $\Re s>0$. Indeed the beta
+integral, scaled by $m$, gives the locally uniform limit
+$\Gamma(s)=\lim_m m!m^s/[s(s+1)\cdots(s+m)]$; differentiating the
+logarithm twice gives the series. Integrate each term as an exponential
+moment and rescale by $a$. Two vertical integrations give
+\eqref{eq:vertical}, since the conjugate phases in the correction have
+the same real cosine. We will use $1\le v/(1-e^{-v})\le1+v$.
+
+For $x\le1/2$, the subtracted term in $D_x$ divided by $e^{-pv}$ is
+at most $2e^{-(1-c)v}/(1+e^{-v})\le e^{-v/3}$, as $c\le2\cdot10^{-5}$.
+Integration of the resulting lower bound gives
+\[
+ \frac n{6p}\le\frac{a}{p(1+3p)}\le\sigma_x^2
+ \le 2n\delta+\frac ap+\frac1{p^2}\le\frac np .
+\]
+Here $p\le0.50002$ and $np\ge k$. For $x\ge1/2$, replace the first
+term of $D_x$ by $e^{-xv}$ at a loss of at most $c/x^2$ in the lower
+integral bound. The remaining negative part vanishes for $x\le1$ and
+has integral at most $1/(2-x)-1/x\le6b$ otherwise. Thus
+$\int(D_x)_-\le4c+6b<\delta$. It follows that
+\[
+ n\delta\le\sigma_x^2\le2n,\qquad
+ \log|M(x+it)/M(x)|\le-n\delta t^2/2
+\]
+using $1-\cos(tv)\le t^2v^2/2$ on the negative part. These margins
+are uniform because $c/\delta$ decreases with $n$.
+
+On both halves absolute integration gives
+\[
+ \sup_t|\mathcal L'''(x+it)|\le a\left(
+ p^{-2}+\frac{2}{ap^3}+(1+x)^{-2}+(2-x)^{-2}\right)
+ \le\begin{cases}2n/p^2,&x\le1/2,\\5n,&x\ge1/2.\end{cases}
+\]
+Dividing by $\sigma_x^3$ gives at most $0.0003$ since
+$2\cdot6^{3/2}/\sqrt{np}<0.0003$ and $5/\sqrt{n\delta^3}<0.0003$.
+The identity $n\delta^3=10^9$ is the reason for the chosen rate.
+
+\subsection{Central intervals and tails}
+Write $\sigma=\sigma_x$ and $s=\sigma t$. On the left use
+$|t|\le p/8$, and on the right $|t|\le\sigma^2/(4n)$. The centered
+logarithm of the transform equals $-s^2/2$ plus a remainder bounded by
+both $s^2/4$ and $0.0003|s|^3/6$ by Taylor's formula. For the first
+bound the two coefficients are at most $2\cdot6/(6\cdot8)$ and
+$5/(6\cdot4)$, respectively. Both intervals contain $|s|\le100$:
+their half-lengths are at least $\sqrt{k/6}/8$ and $\sqrt{10^9}/4$.
+The integral of the absolute transform difference there is bounded by
+\[
+ \frac{0.0003}6\int_\R |s|^3 e^{-s^2/4}\dd s=0.0008 .
+\]
+On the right, putting $A=\sigma^2/(n\delta)\ge1$ bounds the remaining
+positive $s$-integral of the modulus by
+\[
+ \sqrt A\int_{A\sqrt{10^9}/4}^\infty e^{-v^2/2}\dd v .
+\]
+On the left, for $t\ge p/8$, restrict the nonnegative integral in
+\eqref{eq:vertical} to $0<v<1/t$. There $e^{-pv}\ge e^{-8}$,
+$1-e^{-v/3}\ge\min(v,1)/4$ and $1-\cos(tv)\ge t^2v^2/4$.
+Since $\int_0^{1/t}\min(v,1)\dd v\ge\min(1/t,1/t^2)/2$ and
+$e^{-8}/64>1/200000$, the log modulus is at most
+\[
+ -n\delta t^2-n\min(t,1)/200000 .
+\]
+On $[p/8,1]$ and $[1,\infty)$ respectively the resulting $s$-integrals
+are at most
+\[
+ \frac{200000\,\sigma}n e^{-np/1600000},\qquad
+ \frac{2\sigma}{\sqrt{n\delta}}e^{-n/200000}.
+\]
+Each tail, including the reflected and normal tails, is below $10^{-6}$:
+use $\sigma\le n/\sqrt k$, $np\ge k$, monotonicity of $ne^{-n/200000}$
+in this range and $\int_c^\infty e^{-v^2/2}\dd v\le e^{-c^2/2}/c$ for
+$c>0$. Division by $2\pi$ in ordinary Fourier inversion gives the first
+bound of Lemma~\ref{lem:tilt}.
+
+\subsection{Changing the tilt}
+For $x\in J$ choose $x'=x\pm1/\sigma_x$ with the sign of $u$.
+Both choices lie in $I$. On the left the lower margin is $p-k/n$,
+greater than $\sqrt{6p/n}$ since $np\ge2(k-1)$ on $J$; on the
+right the upper margin is at least $b>1/\sqrt{n\delta}$. The other
+margin in each case is at least $1/2$. The cubic estimate gives
+$|(1/\sigma)'|\le0.00015$, so all intermediate standard deviations
+divided by $\sigma_x$ lie in $[0.999,1.001]$. At the same $y$ the
+density change gives
+\[
+ |P_x(u)|\le\frac{\sigma_x}{\sigma_{x'}}\sup|P_{x'}|
+ e^{\mathcal L(x')-\mathcal L(x)-(x'-x)\mathcal L'(x)-|u|}
+ \le 2e^{-|u|}.
+\]
+Indeed the centered increment is at most $1.001^2/2$ and
+$\sup|P_{x'}|<0.401$. Integrating the first error on $[-10,10]$ and
+using the two tails elsewhere gives
+$0.020+4e^{-10}+2\varphi(10)/10<0.03$, proving \eqref{eq:inversion}.
+
+\section{From signed inversion to a positive decreasing kernel}
+
+\subsection{Restoring the poles}
+Let $l=-1/a$. The inverse of $M(z)/[(z-l)(h-z)]$ is
+\begin{equation}\label{eq:convolve}
+ U(y)=\frac n{h-l}\left(\int_{w\le y} e^{-nh(y-w)}K(w)\dd w+
+                    \int_{w>y} e^{-nl(y-w)}K(w)\dd w\right).
+\end{equation}
+Indeed the transforms of $ne^{-nhy}\ind_{y\ge0}$ and
+$ne^{-nly}\ind_{y\le0}$ are $1/(h-z)$ and $1/(z-l)$, respectively,
+and partial fractions give \eqref{eq:convolve}.
+
+For $m_l\le y\le m_h$ choose $x\in J$ with $m_x=y$, possible by
+$\mathcal L''>0$. After division by $M(x)e^{-nxy}$ the two integrals
+are integrals of $P_x(-u)$ and $P_x(u)$ over $u\ge0$ against
+$e^{-\rho u}$ with rates $(h-x)\sigma_x$ and $(x-l)\sigma_x$.
+When $\rho\le1$, the normal integral over $[0,1]$ alone is at least
+$e^{-1}\varphi(1)>0.08$, and the total error is below $0.03$.
+When $\rho\ge1$, integrate the normal on $[0,1/\rho]$ and the uniform
+error on the whole half-line with the weight. This gives the positive
+lower bound $(0.08-0.001)/\rho$.
+
+For $y\ge m_h$ tilt at $h$. After the same normalization the weight
+is one on $w\le y$ and in $[0,1]$ thereafter. Its normal expectation
+lies in $[1/2,1]$ and the error is below $0.03$. For $y\le m_l$ tilt
+at $l$ and reverse the half-lines. Hence $U>0$ everywhere and
+\begin{equation}\label{eq:halfline}
+ 0.4\le\frac{U(y)}{[nM(h)/(h-l)]e^{-nhy}}\le1.1
+ \qquad(y\ge m_h).
+\end{equation}
+The transform of $-H'$ is, by integration by parts and gamma recurrence,
+\[
+ nz\M f(z)=\frac{n}{a^k}\frac{M(z)}{(z-l)(h-z)}\frac1{z+b}
+               \prod_{j=2}^{k-1}\frac1{z+j/a}.
+\]
+The factor $z$ cancels the pole for $j=0$ and $j=1$ is already in $U$.
+Each remaining $1/(z+c)$ convolves with $ne^{ncy}\ind_{y\le0}$,
+sampling only arguments at least $y$. All convolutions are finite in
+number and absolutely integrable after tilting on any common line
+$0<\Re z<h$. Thus $-H'>0$. Each convolution multiplies the comparison
+exponential in \eqref{eq:halfline} by $1/(h+c)$, giving coefficient
+$n^2h W_\delta(h)/(h+b)$ for $-H'$. Integrating to infinity proves
+the following result.
+
+\begin{proposition}\label{prop:positive}
+The function $f$ in \eqref{eq:pair} is positive, strictly decreasing
+in radius and equal to its Fourier transform. With $A=W_\delta(h)/(h+b)$,
+\begin{equation}\label{eq:tail}
+ 0.4nA e^{-nhy}\le f(d e^y)\le1.1nA e^{-nhy}\qquad(y\ge m_h).
+\end{equation}
+\end{proposition}
+
+\subsection{Comparing the center and the tail}
+For a unit-rate gamma variable of shape $s$ the expectation of its
+logarithm is $\psi(s)\le\log s$ by Jensen's inequality. Since
+$\Phi''\le0$ on $[1,h]$, \eqref{eq:scale} gives
+\[
+ m_h\le\Phi'(h)+2\delta(h-1/2)+\frac{k}{2ah}
+ \le\kappa+\tfrac32\delta.
+\]
+Here $k/(a\delta)\le0.002$. Also $|\Phi''|<2$ on $[1,h]$ by
+\eqref{eq:scale}, so $\Phi'(x)\ge\kappa-2b>0$ there and
+$\Phi(h)\ge\Phi(1)=B(0)$. Integrating over $[s,s+1]$ gives
+$\Gamma(s)\ge s^{s-1}e^{-s-1}$ for $s\ge1$. Consequently
+$W_\delta(h)\ge e^{nB_\delta(0)}/(eah)$ and
+$f(0)/(nA)\le e(h+b)/b$. Define
+\[
+ Y=\kappa+3\delta,\qquad S=d e^Y,\qquad q=e^\delta .
+\]
+By \eqref{eq:tail},
+\begin{equation}\label{eq:ratio}
+ \frac{f(0)}{f(S)}\le\frac{e(h+b)}{0.4b}e^{nhY}
+ \le e^{n(\kappa+5\delta)}.
+\end{equation}
+Indeed $hY\le\kappa+4\delta$ and $200/\delta<e^{n\delta}$ since
+$n\delta^2>200$. The prefactor is less than $200/\delta$.
+
+\subsection{A Schwartz fixed point with explicit scale}\label{sec:regular}
+The power tail is useful for comparing dilates. It also precludes rapid
+decay. We can retain the comparison, rather than the tail itself, under
+a Fourier-invariant smoothing. For $0<\theta<1$ set
+\[
+ g_\theta(w)=\theta^{-n/2}e^{-\pi|w|^2/\theta},\qquad
+ c_\theta=\sqrt{1-\theta^2},\qquad
+ F_\theta(x)=e^{-\pi\theta|x|^2}(g_\theta*f)(c_\theta x).
+\]
+This is Schwartz because the convolution has bounded derivatives of every
+order. It is positive and strictly decreasing in radius. Indeed one may
+integrate the indicators of the superlevel balls of $f$; the Gaussian
+mass of each translated ball decreases with the distance of its center
+from zero, by slicing parallel to the displacement and comparing the
+endpoints of each interval. The outside Gaussian is strictly decreasing.
+Completing the square in the integral kernel gives
+\[
+ \widehat F_\theta(w)=e^{-\pi\theta|w|^2}
+ \int f(y)e^{-\pi\theta|y|^2}e^{-2\pi i c_\theta w\cdot y}\dd y
+ =e^{-\pi\theta|w|^2}(g_\theta*\widehat f)(c_\theta w)=F_\theta(w).
+\]
+
+\begin{lemma}\label{lem:regular}
+Take $\theta=n^{-8}$ and $F=F_\theta$. For $t=d e^y\ge S/q$,
+\[
+ 0.39\le\frac{F(t)}{e^{-\pi\theta t^2}nA e^{-nhy}}\le1.11,
+ \qquad \frac{F(0)}{F(S)}\le e^{n(\kappa+5\delta)}.
+\]
+\end{lemma}
+\begin{proof}
+Let $|x|=t$ and let $W$ have density $g_\theta$. On
+$|W|\le n^{-2}t$ we have
+$|\log(|c_\theta x-W|/t)|\le4n^{-2}$. Since
+$y\ge\kappa+2\delta\ge m_h+4n^{-2}$, \eqref{eq:tail} bounds the
+normalized integrand between $0.4e^{-4h/n}$ and $1.1e^{4h/n}$.
+The exceptional probability is at most $2^{n/2}e^{-\pi n^4t^2/2}$
+by integrating $e^{\pi|W|^2/(2\theta)}$. The integrand there is at most
+$f(0)e^{nhy}/(nA)\le e^{n\delta+nhy}$. The product is below $10^{-3}$,
+using $t\ge d\ge1$, $y\le t^2$, $h<2$. These bounds imply the two
+constants. Finally $F(0)\le f(0)$, $S^2<n$ and
+$e^{\pi\theta S^2}e(h+b)/(0.39b)<200/\delta$; apply the last step of
+\eqref{eq:ratio}.
+\end{proof}
+
+\section{Counting, covering and spanning by Poisson summation}\label{sec:poisson}
+
+Normalize $\lambda=1$. For the tests below we use
+\[
+ (\det L)\sum_{x\in L+t}P(x)
+ =\sum_{w\in D} e^{2\pi i w\cdot t}\widehat P(w).
+\]
+Indeed the periodization converges uniformly on a compact cell;
+tiling computes its Fourier coefficients. The series on the right
+converges absolutely, so Fourier uniqueness gives equality at every
+shift. The same argument works whenever $P$ and $\widehat P$ are
+continuous with decay $O((1+|x|)^{-n-\alpha})$ for some $\alpha>0$:
+dyadic shells contain $O_L(R^n)$ points up to radius $R\ge1$ by
+disjoint balls. Thus one can use either the Schwartz function $F$ of
+Lemma~\ref{lem:regular} or the power-tail function $f$ in its place.
+
+\subsection{One sign change and an absolute mass bound}
+Let $A_q(x)=F(x)-q^{-n}F(x/q)/2$. Then
+\begin{equation}\label{eq:sign}
+ \tfrac12 F\le\widehat A_q=F-\tfrac12F(q\,\cdot)\le F,\qquad
+ A_q(x)\le-\tfrac1{10}e^{nb\delta}F(x)\quad(|x|\ge S).
+\end{equation}
+The first comparison is monotonicity. For the second, apply
+Lemma~\ref{lem:regular} at $|x|$ and $|x|/q$. The Gaussian ratio is
+at least one and the subtracted term is at least
+$[0.39/(2\cdot1.11)]e^{nb\delta}F(x)$, with $nb\delta=n\delta^2/16>100$.
+For $f$ the same calculation gives the factor $2/11$. On $D$ the sum
+of $A_q(S\,\cdot)$ is nonnegative by Poisson, as its transform is
+$S^{-n}\widehat A_q(\cdot/S)$. Since $0<A_q(0)<F(0)$, this proves
+\begin{equation}\label{eq:off}
+ \sum_{0\ne w\in D} F(Sw)\le\xi F(0),\qquad
+ \xi=10e^{-nb\delta}<1/100 .
+\end{equation}
+This absolute estimate is what makes arbitrary shifts possible.
+
+\paragraph{All radii.}
+For $t\ge1$ apply Poisson twice, using decrease on $L$ in between:
+\[
+ N_D(t) F(S)\le\sum_{w\in D}F(Sw/t)
+ =\frac{(t/S)^n}{\det D}\sum_{x\in L}F(tx/S)
+ \le t^n\sum_{w\in D}F(Sw).
+\]
+Thus $G_n\le(1+\xi)^{1/n}e^{\kappa+5\delta}\le g_n$. No passage
+from a shortest shell to a conjectural distribution of longer vectors
+is needed.
+
+\paragraph{Covering.}
+Put $r=S/(1-\delta)$ and $P(x)=A_q(x/r)$. Its transform is between
+$r^n F(rw)/2$ and $r^n F(rw)$. The zero frequency contributes
+$r^n F(0)/2$ exactly. At every shift the absolute sum over the other
+frequencies is at most $\xi r^n F(0)$ by \eqref{eq:off}. Hence each
+translate has a positive summand, necessarily at length less than $rS$.
+
+\paragraph{Spanning.}
+For a unit vector $u$ put $v_0=\delta u$. At shift zero use instead
+\[
+ P_u(x)=(1-\cos(2\pi v_0\cdot x))P(x),\qquad
+ \widehat P_u(w)=\widehat P(w)-\tfrac12\big(\widehat P(w+v_0)+\widehat P(w-v_0)\big).
+\]
+For $0\ne w\in D$ we have $r|w\pm v_0|\ge r(1-\delta)|w|=S|w|$.
+Thus the nonzero terms have absolute sum at most $2\xi r^n F(0)$.
+The center is at least $r^n(F(0)/2-F(r\delta))$.
+
+To estimate the subtraction, regard $F/F(0)$ as a probability density,
+using $\widehat F=F$. It is bounded by one, so the mass within $d/2$
+is at most $V_n(d/2)^n\le e2^{-n}$ by the gamma lower bound. On
+a sphere of radius $s\ge d/2$ the normalized directional average of
+$e^{-2\pi i r\delta u\cdot x}$ has modulus at most
+$\sqrt n/(\pi s r\delta)$. Indeed polar coordinates give density
+proportional to $(1-t^2)^{(n-3)/2}$ on $[-1,1]$ for the unit coordinate.
+Its peak is at most $\sqrt n$ by integrating on $|t|\le1/\sqrt n$
+and using Bernoulli's inequality. Its total variation is twice that peak,
+so integration by parts proves the bound. Since $r\ge d$,
+\[
+ \frac{F(r\delta)}{F(0)}\le e2^{-n}+\frac{4e}{\sqrt n\,\delta}<0.1 .
+\]
+The Poisson sum for $P_u$ is therefore positive. This test vanishes
+on $u^\perp$ and is nonpositive outside the ball of radius $rS$.
+If all shorter vectors spanned a proper subspace, choosing a normal to
+it would contradict positivity. No global sign of $\widehat P_u$ was
+assumed. This is a separate argument from covering.
+
+Restoring scale, both products divided by $n$ are bounded by
+\[
+ \frac{rS}{n}=\frac{e^{2\kappa}}{2\pi e}\frac{e^{6\delta}}{1-\delta}
+ \le\pi^{-2}e^{8\delta},
+\]
+since $-\log(1-\delta)\le2\delta$. This proves the large-rank part
+of \eqref{eq:uniform} and the first two limits in \eqref{eq:limits}.
+
+\section{An obstruction for integrated Fourier overlap}\label{sec:strip}
+
+Here the rank is arbitrary. For every $n\ge1$ set
+\[
+ a=n/2,\qquad d=\sqrt{a/(\pi e)},\qquad
+ W_0(z)=\Gamma(az)(a/e)^{-az}e^{nB(z)}.
+\]
+There is no quadratic regularization and neither rational pole factor
+is included. For nonzero $P\ge0$ let $C=\widehat P$ and define
+\[
+ I_P=\frac{\int |C(w)|\dd w}{V_n\int P(x)\dd x},\qquad
+ R_P^2=\frac{\int |x|^2P(x)\dd x}{\int P(x)\dd x}.
+\]
+
+\begin{theorem}[Strip inequality]\label{thm:strip}
+For nonnegative, nonzero integrable $P$ with finite second moment and
+integrable Fourier transform,
+\begin{equation}\label{eq:strip}
+ \frac{R_P I_P^{1/n}}n\ge\frac{d}{n V_n^{1/n}}
+ \exp\left(\kappa+\tfrac12[\psi(a)-\log a]-\frac1n\right)
+ \ \longrightarrow\ \frac{e^\kappa}{2\pi e}.
+\end{equation}
+The arrow refers to the lower bound. Its limit is sharp for this
+functional, even on radial Schwartz functions.
+\end{theorem}
+\begin{proof}
+First let $P$ be radial and Schwartz. Put $A(z)=\M P(z)$, so
+$A(1)=\int P/(nV_nd^n)>0$. On $0\le\Re z\le1$ form
+\[
+ J(z)=\frac{A(z)W_0(1)}{A(1)W_0(z)(2-z)}.
+\]
+By \eqref{eq:reflection} and symmetry,
+$A(z)/W_0(z)=\M C(1-z)/W_0(1-z)$ in the interior. This continues
+the quotient to the left boundary; the possible pole at zero cancels.
+
+On $\Re z=1$ one has $|A|\le A(1)$ and
+$|W_0(1+it)|/W_0(1)\ge(1+t^2)^{-1/2}$. In fact the identity
+\eqref{eq:vertical} (not the subsequent estimates) applies with
+$k=\delta=0$, $x=1$; there
+\[
+ D_1(v)=\left(\frac{v/a}{1-e^{-v/a}}-1\right)e^{-v}
+ \le(v/a)e^{-v}.
+\]
+The log ratio is therefore at least
+$-\int_0^\infty (1-\cos(tv))e^{-v}\dd v/v=-\tfrac12\log(1+t^2)$,
+by differentiation in $t$. The factor $|2-z|$ pays for this loss,
+so $|J|\le1$ on the right. On the left use the continued quotient,
+$|2-it|\ge|1-it|$ and the absolute integral of $C$ to obtain
+$|J|\le\int|C|/\int P=V_n I_P$.
+
+On each half-strip use the numerator whose Mellin argument has real
+part in $[1/2,1]$; it is bounded there. The reciprocal of $W_0$ in
+this range grows at most exponentially in $|t|$ by the integral in
+\eqref{eq:vertical}, splitting at $1/|t|$. Apply the maximum principle
+on rectangles to $J(z)(V_n I_P)^{z-1}e^{\eps(z^2-1)}$, first sending
+the heights to infinity and then $\eps\downarrow0$. Thus
+$|J(x)|\le(V_n I_P)^{1-x}$ for $0<x<1$.
+
+Since $J(1)=1$ and $J(x)>0$ on the real interval, division by the
+\emph{negative} number $x-1$ gives the one-sided derivative
+\[
+ \begin{aligned}
+ -\log(V_n I_P)&\le\lim_{x\uparrow1}
+ \frac{\log J(x)-\log J(1)}{x-1}
+ =\frac{A'(1)}{A(1)}-\frac{W_0'(1)}{W_0(1)}+1\\
+ &=n\E_P\log(|X|/d)-n\kappa-\tfrac n2(\psi(a)-\log a)+1 .
+ \end{aligned}
+\]
+Here $X$ has density $P/\int P$. The $+1$ comes from $-\log(2-z)$,
+so it contributes $-1/n$ after rearrangement. Jensen gives
+$\E_P\log(|X|/d)\le\log(R_P/d)$, proving \eqref{eq:strip}.
+For $a>1$, apply Jensen to a gamma variable and its reciprocal to get
+$\log(a-1)\le\psi(a)\le\log a$. Integrating $\log t$ between successive
+integers and using gamma recurrence at half-integers gives
+$\log\Gamma(1+a)=a\log a-a+O(\log(n+1))$; hence
+$d/(nV_n^{1/n})\to1/(2\pi e)$.
+
+For general $P$ first average over rotations and reflections. This
+preserves both physical moments and can only decrease $\int|C|$.
+Convolve with a probability Gaussian of vanishing width and multiply by
+a Gaussian tending to one. These nonnegative radial Schwartz functions
+have convergent moments by domination, coupling $X$ with $X+\sigma Z$
+for a fixed standard Gaussian $Z$ and $\sigma\downarrow0$. On the
+Fourier side we have a bounded multiplier tending to one followed by
+an $L^1$ approximate identity. Thus the Fourier absolute integrals
+converge as well.
+
+For sharpness take the power-tail $P=f$ of \eqref{eq:pair} as
+$n\to\infty$. It has finite second moment since $nb>2$ and
+$I_f=1/V_n$ by positivity and self-reciprocity. Gamma recurrence gives
+\[
+ \frac{R_f^2}{d^2}=\frac{\M f(1+2/n)}{\M f(1)}
+ =e\,e^{n[B_\delta(1+2/n)-B_\delta(1)]}
+ \frac{(1+b)b}{(1+b+2/n)(b-2/n)}\ \longrightarrow\ e^{2\kappa}.
+\]
+Indeed $nb\to\infty$, $\delta\to0$ and $1+2B'(1)=2\kappa$.
+Approximation as just proved, with relative error tending to zero for
+each of the moments and the Fourier norm, gives the same limit within
+the radial Schwartz class.
+\end{proof}
+
+\begin{corollary}[Cost of the full overlap]\label{cor:cost}
+Suppose a certificate requires $g^n I_P\le e^{o(n)}$ and a radius
+$R\ge(1-o(1))R_P$, where $g>0$ is fixed. Then
+\[
+ \liminf_n R/n\ge g e^\kappa/(2\pi e).
+\]
+At $g=e^\kappa$ the right side is exactly $1/\pi^2$.
+\end{corollary}
+\begin{proof}
+Take $n$th roots and use \eqref{eq:strip}. Conversely dilation
+$P(x)\mapsto P(x/t)$ multiplies $R_P$ by $t$ and $I_P$ by $t^{-n}$.
+Taking $t=g I_P^{1/n}$ on the sharpness sequence saturates the cost
+constraint and attains the stated limit for the two requirements alone.
+\end{proof}
+
+The center of the transform of $(R^2-|x|^2)P$ already requires
+$R>R_P$ for strict positivity. The obstruction persists under positive
+mixtures, many angular degrees and nonradial choices. It concerns
+\emph{only} a criterion that charges the full absolute integral. It
+does not bound an integral restricted to $|w|\ge1$, signed sums with
+known phases, or a method with a smaller count base. In particular it
+is neither a lattice lower bound nor a claim that the two requirements
+alone prove transference.
+
+\section{Finite ranks without the Mellin cutoff}\label{sec:finite}
+
+We keep $\lambda_1(D)=1$. A different construction gives computable
+bounds far below the threshold of Table~\ref{tab:large}. We first prove
+the elementary estimate for every rank, then allow overlapping frequency
+supports and control the total overlap by an all-radii count.
+
+\subsection{Disjoint supports}
+In dimension one write $L=t\Z$; the claims follow immediately. Disjoint
+balls of radius $1/2$ give $N_D(t)\le(1+2t)^n$ for $t\ge1$, so
+$G_n\le3$. For $n\ge2$, an integer $p\ge3$ and a unit vector $u$, set
+\[
+ H_0(y)=1,\quad H_1(y)=u\cdot y,\quad
+ h_i(z)=H_i(2z)(1-|2z|^2)_+^p,\qquad x_+=\max(x,0).
+\]
+Use the physical tests $4\pi^2(R^2-|x|^2)|\F^{-1}h_i(x)|^2$.
+The transform of the square is the correlation
+$\int h_i(z)h_i(z-w)\dd z$. Multiplication by $-4\pi^2|x|^2$ takes
+its Laplacian, the negative gradient correlation by integration by
+parts. At nonzero $w\in D$ both correlations vanish: the supports have
+disjoint interiors. The central term is positive precisely when
+\[
+ 4\pi^2 R^2>\frac{\int|\nabla h_i|^2}{\int|h_i|^2}
+ =16p^2\frac{\B(a+i+1,2p-1)}{\B(a+i,2p+1)}
+ =\frac{8p}{2p-1}(a+i)(a+i+2p).
+\]
+Here $\B$ is the beta integral. In $y=2z$, with $F=(1-|y|^2)_+^p$,
+the cross and bare harmonic-gradient terms sum to
+$\int\nabla H_i\cdot\nabla(H_i F^2)=0$ since $\Delta H_i=0$.
+Radial integration of the remaining term gives the quotient.
+Use all translates for $i=0$. For $i=1$ the inverse is odd under
+reflection through $u^\perp$, so its absolute square vanishes there.
+Arguing as in Section~\ref{sec:poisson} and decreasing $R$ to the
+threshold proves the elementary part of \eqref{eq:uniform}.
+
+\paragraph{Justification for compact bumps.}
+One may first convolve the bump with a smooth radial approximate identity
+of compact support. This preserves reflection symmetry. Convergence in
+$H^1$ implies uniform convergence of correlations through order two:
+split derivatives between the factors and apply Cauchy--Schwarz. The
+common compact support leaves only finitely many dual points, so a strict
+margin persists for smooth tests at every shift. The same reasoning in
+$H^2$ works through order four, also for finite vectors of bumps and
+averages over scales in a compact subinterval of $(0,\infty)$. We always
+smooth the bumps before taking correlations, so the physical square
+remains nonnegative.
+
+\subsection{A count from a finite spherical code bound}\label{sec:code}
+The next construction uses the spherical linear programming method
+\cite{DGS,KL} and a cap reduction; see also \cite[Sections 2--3]{CZ}.
+We give the argument
+because the dimension of the sphere and the cap normalization affect
+the finite estimates. For $N\ge3$ write
+\[
+ d_j(N)=\binom{N+j-1}{j}-\binom{N+j-3}{j-2},
+ \qquad \binom{m}{i}=0\ \text{if } i<0.
+\]
+For $0\le s\le1/2$ let $U_{-1}=0$, $U_0=1$ and for $j\ge1$ set
+\[
+ (j+N-3)U_j=(2j+N-4)s U_{j-1}-(j-1)U_{j-2}.
+\]
+
+\begin{proposition}\label{prop:count}
+Let $n\ge3$, $N=n+1$. If $U_0,\ldots,U_K>0>U_{K+1}$, put
+$z=-U_{K+1}/U_K$. Then
+\begin{equation}\label{eq:code}
+ G_n^n\le\frac{n[2(1-s)]^{n/2}}{c_n}\,
+ d_K(N)\frac{K+N-2}{2K+N-2}\frac{(1+z)^2}{(1-s)z},\qquad
+ c_n^{-1}=\B(1/2,n/2).
+\end{equation}
+\end{proposition}
+\begin{proof}
+On the unit sphere in $\R^N$ use probability measure. Take the
+orthogonal complement of polynomials of degree $\le j-1$ within
+restrictions of polynomials of degree $\le j$. Its dimension is
+$d_j=d_j(N)$: the kernel of restriction consists precisely of multiples
+of $|x|^2-1$, by division in the last coordinate and evaluation at both
+signs on the open unit ball of the other coordinates. Subtract the
+dimensions in successive degrees. Parity gives a homogeneous lift of
+degree $j$ by inserting powers of $|x|^2$. Its Laplacian has degree
+$\le j-2$ and restriction $(\Delta_S+j(j+N-2))$ applied to the
+original function, by polar coordinates. This is orthogonal to all
+lower degrees since $\Delta_S$ is symmetric and preserves their span.
+Hence the lift is harmonic and the spherical eigenvalue of $-\Delta_S$
+is $j(j+N-2)$.
+
+For a real orthonormal basis column $Y_j$, invariance makes
+$Y_j(x)^tY_j(y)$ a polynomial in $t=x\cdot y$ of degree at most $j$:
+fix the pole $x$ and average the other coordinates over its stabilizer.
+The diagonal is constant, hence $d_j$ by integration. Dividing this
+kernel by $\sqrt{d_j}$ gives an orthonormal polynomial $\phi_j(t)$
+for the pole-coordinate law, with $\phi_j(1)=\sqrt{d_j}$. By parity
+and orthogonality $t\phi_j=b_{j+1}\phi_{j+1}+b_j\phi_{j-1}$, with
+$b_0=0$ and the absent term omitted. Substitution of $t=1$ yields
+\[
+ b_{j+1}\sqrt{d_{j+1}}=\sqrt{d_j}-b_j\sqrt{d_{j-1}},\qquad
+ b_j=\sqrt{\frac{j(j+N-3)}{(2j+N-2)(2j+N-4)}}\quad(j\ge1)
+\]
+by induction, starting with $b_1=1/\sqrt N$. Thus
+$U_j=\phi_j(s)/\sqrt{d_j}$ by the stated recurrence.
+
+For $Q(t)=\sum_{j=0}^K\phi_j(s)\phi_j(t)$ telescoping gives
+\[
+ (t-s)Q(t)=b_{K+1}\big(\phi_K(s)\phi_{K+1}(t)-\phi_{K+1}(s)\phi_K(t)\big).
+\]
+Multiply by $Q$ and sum over ordered pairs of an $m$-point spherical
+code with off-diagonal inner products $\le s$. For each $i,j$ the sum
+of $\phi_i\phi_j$ is the squared Frobenius norm of
+$\sum_xY_i(x)Y_j(x)^t$ divided by $\sqrt{d_i d_j}$. For $i=j$ this
+is at least $m^2$ by the trace bound. All coefficients on the right
+are nonnegative, so the $\phi_K^2$ term alone gives
+\[
+ -b_{K+1}\phi_K(s)\phi_{K+1}(s)m^2\le m(1-s)Q(1)^2.
+\]
+Substitution at $t=1$ in the telescoping identity yields
+\[
+ m\le b_{K+1}\sqrt{d_Kd_{K+1}}\frac{(1+z)^2}{(1-s)z},\qquad
+ b_{K+1}\sqrt{d_Kd_{K+1}}=d_K\frac{K+N-2}{2K+N-2}.
+\]
+
+Lift the points counted by $N_D(t)$, $t\ge1$, to the sphere of radius
+$t$ in $\R^{n+1}$ by appending $\sqrt{t^2-|w|^2}$. Distances do not
+decrease. Set $B=[2(1-s)]^{-1/2}\le1$ and choose a ball of radius $B$
+with center at distance $\sqrt{t^2-B^2}$ in a uniform direction.
+Each point survives with probability at least
+\[
+ c_n\int_{\sqrt{1-(B/t)^2}}^1 v(1-v^2)^{(n-2)/2}\dd v
+ =\frac{c_n}n(B/t)^n.
+\]
+We inserted $v\le1$ into the cap integral; if $t=B$ all points
+survive. Subtract the center and normalize each retained point, whose
+distance to the center is nonzero. For lengths $x,y\in[0,B]$ the
+convex quadratic $x^2+y^2-2sxy$ is at most one by checking corners.
+An inner product above $s$ would contradict unit separation. Hence the
+expected size is at most the code bound, proving \eqref{eq:code}.
+\end{proof}
+
+The normalization satisfies $c_n\ge1/2$; for even $n$ it is
+$n\binom n{n/2}/2^{n+1}$ by beta recurrence. The next step returns
+to harmonics in dimension $n$, not $n+1$.
+
+\subsection{An overlap bound with several harmonic degrees}
+Fix $n\ge3$, $g\ge G_n$, integers $k\ge0$, $p\ge3$, $r>0$ and
+$0<\omega<1$. Choose any probability vector $(\gamma_j)_{j=0}^k$.
+Write $d_j=d_j(n)$, $\ell_j=j(j+n-2)$ and
+\[
+ D_{\rm eff}^{-1}=\sum_j\frac{\gamma_j^2}{d_j},\qquad
+ \ell=\sum_j\gamma_j\ell_j,\qquad V=\sum_j\gamma_j(\ell_j-\ell)^2.
+\]
+For any real $b_0$ with $A=a+2b_0>2$, set
+$M_i=a\B(a+i b_0,ip+1)$ for $i=1,2$. For $v$ with beta density
+proportional to $v^{A-1}(1-v)^{2p}$ on $(0,1)$ define
+\[
+ \begin{aligned}
+ W(v)&=\frac{2\ell-2b_0(2b_0+n-2)}v+\frac{4pA}{1-v}
+              -\frac{4p(p-1)v}{(1-v)^2},\\
+ E&=\E W(v),\qquad T=\E\left[W(v)^2+\frac{4\ell^2/(n-1)+2V}{v^2}\right].
+ \end{aligned}
+\]
+Finally put
+\[
+ \begin{aligned}
+ U&=\frac{5 M_1^2(gr)^n}{n\omega D_{\rm eff}M_2},&
+ r_0&=r(1-\omega),& Z&=10/\omega,\\
+ L_0&=Z(Z+n-2)/2,& J&=Z(Z+1)/2,& J'&=(Z+2)(Z+3).
+ \end{aligned}
+\]
+
+\begin{theorem}[Finite endpoint formula]\label{thm:finite}
+If $1-U>0$ and $E/(nr^2)-UJ>0$, then
+\begin{equation}\label{eq:finite}
+ T_n\le\frac1{2\pi n}\sqrt{\max\left\{
+ \frac{E/r_0^2+UL_0}{1-U},\quad
+ \frac{T/(nr^2r_0^2)+UL_0J'}{E/(nr^2)-UJ}\right\}} .
+\end{equation}
+The two terms correspond to covering and spanning, in that order.
+\end{theorem}
+\begin{proof}
+Let $Y_j$ be as in Section~\ref{sec:code}, now in dimension $n$. Put
+\[
+ Y=\bigoplus_j\sqrt{\gamma_j/d_j}\,Y_j,\qquad Z_0=Y\otimes Y,\qquad
+ h(z)=v^{b_0}(1-v)_+^p Z_0(z/|z|),\quad v=|z|^2.
+\]
+Since $|Y|=1$ the squared norm of $h$ integrates to $V_nM_2$.
+The possible singularity at zero is legitimate in $H^2$: smooth
+cutoffs removing $|z|\le\epsilon$ are Cauchy there, with squared
+error $O(\epsilon^{n+4b_0-4})$ by bounding derivatives of order
+$i\le2$ on dyadic annuli by $O(|z|^{2b_0-i})$, including cutoff
+derivatives. The exponent is positive. At the outer sphere $p\ge3$
+suffices. The normalized correlation
+\[
+ C(w)=\frac{\int h(z)\cdot h(z-w)\dd z}{\int |h|^2}
+\]
+is radial and nonnegative: the angular pairing is a square. The
+angular mean of $Z_0$ is block diagonal with blocks
+$\gamma_j I_{d_j}/d_j$ by orthogonality. Its squared norm is
+$D_{\rm eff}^{-1}$, so Fubini gives
+$\int C=V_n M_1^2/(D_{\rm eff}M_2)$.
+
+\paragraph{The two central derivatives.}
+In an orthonormal tangent frame, invariance and $\Delta_S |Y|^2=0$
+give $\partial_iY\cdot\partial_jY=\ell\delta_{ij}/(n-1)$. Multiply
+block $j$ of $Y$ by $\ell_j-\ell$ to obtain $B_0$. It has squared
+norm $V$ and is orthogonal to $Y$ and all $\partial_iY$, since the
+blocks have constant norms. Thus
+\[
+ \Delta_S Z_0=-2\ell Z_0-B_0\otimes Y-Y\otimes B_0
+                  +2\sum_i\partial_iY\otimes\partial_iY .
+\]
+The four tensors on the right are mutually orthogonal. The last three
+have total squared norm $2V+4\ell^2/(n-1)$. In the radial coordinate
+$v$, the Laplacian is $4v\partial_v^2+4a\partial_v+v^{-1}\Delta_S$.
+Dividing $-\Delta h$ by the radial factor, its component along $Z_0$
+is therefore $W(v)$; the squared radial weight gives exactly the stated
+beta law. Splitting derivatives between the two factors yields
+\[
+ -\Delta C(0)=\frac{\int|\nabla h|^2}{\int|h|^2}=E,\qquad
+ \Delta^2 C(0)=\frac{\int|\Delta h|^2}{\int|h|^2}=T.
+\]
+
+\paragraph{Control away from the origin.}
+Average $C(w/q)$ over $q=r e^{-b'}$, where $b'$ is the sum of five
+independent uniforms on $[0,\omega/5]$. Denote the result by $\bar C$;
+$r_0\le q\le r$. The inverse transform of $\bar C$ is nonnegative by
+correlation and dilation. The density of $b'$ is bounded by $5/\omega$;
+its weak derivatives of orders $1\le j\le4$ are bounded by
+$(5/\omega)Z^j/2$. Indeed differentiate $j$ distinct boxes of width
+$w_0=\omega/5$, obtaining the signed differences of their endpoints
+divided by $w_0$. After convolution with one remaining box the essential
+supremum is at most $w_0^{-j-1}\max_i\binom ji\le w_0^{-j-1}2^{j-1}$,
+since translated boxes have disjoint interiors. Further convolution
+cannot increase it.
+
+For the radial Euler operator $\D=t\partial_t$, move derivatives to
+this density by integration by parts in $b'$. Substitution
+$z=|w|e^{b'}/r$ and $N_D(t)=0$ for $t<1$ give
+\[
+ \sum_{0\ne w\in D}\int_0^\omega C(|w|e^{b'}/r)\dd b'
+ \le\int_0^\infty C(z)N_D(rz)\frac{\dd z}z
+ \le (gr)^n\frac{\int C}{nV_n}.
+\]
+Consequently the absolute sums over nonzero $w$ for $\bar C$ and
+$\D^j\bar C$ are at most $U$ and $UZ^j/2$ respectively. For a unit
+vector $u$, $t=|w|$ and $c=(w\cdot u/t)^2$, radial differentiation gives
+\[
+ \Delta=t^{-2}\D(\D+n-2),\qquad
+ \partial_u^2=t^{-2}\D(c\D+1-2c).
+\]
+Apply $\Delta$ first for the mixed derivative. This gives
+\[
+ \partial_u^2\Delta=t^{-4}(\D-2)(c\D+1-4c)\D(\D+n-2).
+\]
+Every monomial contains a derivative. Using $t\ge1$ and $|1-4c|\le3$
+gives absolute sums bounded by $UL_0$, $UJ$ and $UL_0J'$, respectively.
+
+\paragraph{Two Poisson tests.}
+Use $(X-4\pi^2|x|^2)\F^{-1}\bar C(x)$ and its multiple by
+$(2\pi u\cdot x)^2$. The transforms are $(X+\Delta)\bar C$ and
+$-\partial_u^2(X+\Delta)\bar C$. The scalar center is at least
+$X-E/r_0^2$. At the radial center $\partial_u^2=\Delta/n$, so the
+directional center is
+\[
+ \frac{XE\E q^{-2}-T\E q^{-4}}n
+ \ge\frac{E}{nr^2}\left(X-\frac{T}{Er_0^2}\right)
+\]
+when the bracket is positive, using $q^{-4}\le q^{-2}/r_0^2$ first.
+The two absolute errors are at most $U(X+L_0)$ and $U(XJ+L_0J')$.
+Taking $X$ strictly larger than both fractions in \eqref{eq:finite}
+makes the bracket positive and both centers dominate. The first sum
+works for every shift; the second test vanishes on $u^\perp$. The
+mollification argument above applies. Decrease $X$ to the threshold
+and divide the radius $\sqrt X/(2\pi)$ by $n$.
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\caption{Inputs and strict ceilings from \eqref{eq:code} and
+\eqref{eq:finite}. The column headed $n\omega$ is not $\omega$.}
+\label{tab:finite}
+\small
+\setlength{\tabcolsep}{3.4pt}
+\begin{tabular}{@{}rrrrrrrrrr@{}}
+\toprule
+$n$ & $K$ & $s$ & $g$ & $k$ & $b_0$ & $p$ & $n\omega$ & $r$ & $T_n<$ \\
+\midrule
+128 & 7 & 0.3373016 & 1.47551 & 8 & -10 & 4 & 4.30566 & 0.798292223 & 0.14317450 \\
+256 & 15 & 0.3829434 & 1.41637 & 14 & -33 & 3 & 4.43994 & 0.837149676 & 0.12528737 \\
+512 & 30 & 0.4045425 & 1.38007 & 26 & -78 & 3 & 4.51074 & 0.866962808 & 0.11558381 \\
+1024 & 62 & 0.4254317 & 1.35763 & 49 & -174 & 3 & 4.54785 & 0.883287606 & 0.11013729 \\
+2048 & 125 & 0.4364385 & 1.34369 & 93 & -379 & 3 & 4.56738 & 0.891094304 & 0.10700186 \\
+4096 & 250 & 0.4425744 & 1.33499 & 182 & -809 & 3 & 4.57764 & 0.897031253 & 0.10516331 \\
+8192 & 501 & 0.4469283 & 1.32955 & 356 & -1702 & 3 & 4.58301 & 0.899439288 & 0.10407082 \\
+16384 & 1004 & 0.4498628 & 1.32614 & 704 & -3540 & 3 & 4.58594 & 0.901143140 & 0.10341463 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+In Table~\ref{tab:finite} use $\gamma_j$ proportional to
+$d_j(n)(1+2(k-j))$ for \emph{every} $0\le j\le k$. The parameters are
+explicit choices, not optima. In the last row $A=8192-7080=1112$ and
+the second beta parameter is seven. Both products are strictly below
+$0.10341463\,n$ there. This conclusion uses neither the asymptotic
+count nor the large-rank cutoff. Equations \eqref{eq:code} and
+\eqref{eq:finite} allow odd ranks too, using the beta normalization.
+
+\section{Smoothing from an all-radii count}\label{sec:smoothing}
+
+Restore the original scale of $L$. Let $0<d_0\le\lambda_1(L^*)$ be
+any certified lower bound and write $D'=L^*/d_0$. For $v>0$ put
+\[
+ T(v)=\sum_{0\ne w\in D'}e^{-v|w|^2},\qquad
+ \eta_\eps(L)=\inf\{s>0:T(\pi d_0^2 s^2)\le\eps\}.
+\]
+The mass $T(v)$ is distinct from the normalized transference constant
+$T_n$. The width convention $e^{-\pi|x|^2/s^2}$ corresponds in the
+continuous case to coordinate standard deviation $s/\sqrt{2\pi}$.
+
+\begin{theorem}[Two bounds for the Gaussian mass]\label{thm:mass}
+For $g\ge G_n$ and $\eps>0$ put $A=g^n\Gamma(a+1)$ and
+$x=(A/\eps)^{1/a}$. Define
+\begin{equation}\label{eq:mass}
+ \begin{aligned}
+ Q_n(\eps;g)&=\min\{a+1+[\log(a/\eps)]_+,\ Q_{\rm count}\},\\
+ Q_{\rm count}&=\begin{cases}
+ x,&x\le a,\\
+ a+\log(A/(\eps a^a)),&x>a.
+ \end{cases}
+ \end{aligned}
+\end{equation}
+Then $T(Q_n(\eps;g))\le\eps$ and
+$d_0\eta_\eps(L)\le\sqrt{Q_n(\eps;g)/\pi}$.
+\end{theorem}
+\begin{proof}
+Differentiating the Gaussian Fourier identity gives the pair
+$(a-\pi|x|^2)e^{-\pi|x|^2}$ and $\pi|w|^2 e^{-\pi|w|^2}$.
+On $\sqrt{(a+1)/\pi}\,D'$ the nonzero terms of the former are bounded
+above by $-e^{-(a+1)|w|^2}$ for $w\in D'\setminus\{0\}$. The central
+term is $a$ and the sum is nonnegative by Poisson, so $T(a+1)\le a$.
+For the other bound, dilating from minimum one shows
+$N_{D'}(t)\le(gt)^n$ for all $t\ge0$, also when $d_0<\lambda$.
+Layer integration gives
+\[
+ T(v)=\int_0^\infty N_{D'}(t)\,2vt e^{-vt^2}\dd t
+ \le g^n\Gamma(1+a)v^{-a}.
+\]
+Finally $T(v+u)\le e^{-u}T(v)$ for $u\ge0$ since the minimum is at
+least one. Apply this first at $a+1$ and separately at $\min(x,a)$.
+Each argument works, so their minimum does too.
+\end{proof}
+
+\paragraph{Exact limits of the sufficient widths.}
+Suppose $\log(1/\eps_n)=\tau n+o(n)$ with $\tau\ge0$. Take
+$g=\min\{3,g_n\}$ in \eqref{eq:mass}. Then
+\[
+ \lim_{n\to\infty}\sqrt{\frac{Q_n(\eps_n;g)}{\pi n}}=
+ L(\tau):=\begin{cases}
+ e^{\kappa+\tau}/\sqrt{2\pi e},&\kappa+\tau\le1/2,\\
+ \sqrt{(\kappa+\tau)/\pi},&\kappa+\tau\ge1/2.
+ \end{cases}
+\]
+Indeed $\log(x/a)=2(\kappa+\tau)-1+o(1)$ by the factorial estimate in
+Section~\ref{sec:strip}. The two count branches divided by $n$ tend to
+$e^{2(\kappa+\tau)}/(2e)$ and $\kappa+\tau$ in their respective
+regimes. They agree at the transition and are smaller than the first
+bound's limit $1/2+\tau$. For fixed $\eps$ the first count branch
+eventually applies and the envelope equals
+\[
+ \frac1\pi\exp\left(6\delta+\frac{\log(1/\eps)}n+
+                       O\left(\frac{\log n}n\right)\right).
+\]
+With $d_0=\lambda$ this completes Theorem~\ref{thm:main}. The same
+limit $1/\pi$ holds for subexponentially small error. In contrast,
+$L(\log 2)=\sqrt{(\kappa+\log 2)/\pi}<0.554904427342$ applies at
+$2^{-n}$. For every rank at that error the first bound gives coefficient
+$\sqrt{(1+\log2)/\pi}<0.735$, since $1+\log a\le a$ and $a2^n\ge1$.
+For historical comparison, Micciancio and Regev \cite[Lemma 3.2]{MR}
+give coefficient one at this error.
+
+\section{A statistical guarantee for discrete Gaussian samples}\label{sec:public}
+
+We compare two distributions on public data of the form used in short
+integer solution (SIS) and learning with errors (LWE) problems
+\cite{MR,Regev}. No algorithm for drawing the samples is assumed or
+constructed. In particular this comparison is not a computational
+hardness reduction.
+
+Fix $L=B\Z^n$ with invertible basis matrix $B$, an integer $q\ge2$,
+$m\ge1$ and $0<\eps\le1/2$. Independently for each sample draw
+$X\in L$ with probability proportional to $e^{-\pi|X-c|^2/s^2}$,
+where $s>0$ and $c\in\R^n$ is arbitrary. Expose the residue
+$A=B^{-1}X\bmod q$, not the lift $X$.
+\begin{itemize}
+\item For SIS take these residues as columns. Compare with the uniform
+matrix over $\Z/q\Z$ and set $r=s$.
+\item For LWE fix a secret $u\in(\Z/q\Z)^n$ and $e\in\R^n$. Also expose
+the label
+\[
+ \langle A,u\rangle/q+y\pmod 1,\qquad
+ y=\langle X-c,e\rangle/q+E,
+\]
+where $E$ is an independent continuous Gaussian of width $b_0>0$.
+Compare with uniform residues and the same secret, with independent
+wrapped Gaussian errors of width
+$\alpha=\sqrt{b_0^2+s^2|e|^2/q^2}$. Set $r=sb_0/\alpha$.
+\end{itemize}
+The parameters may vary between samples provided the comparison laws
+are matched individually. Total variation is the supremum of absolute
+probability differences over events, equivalently half the $L^1$
+distance between densities against a common dominating measure.
+
+\begin{theorem}[Joint distribution of the public samples]\label{thm:public}
+For every choice above the total variation distance of the joint laws
+is at most $\eps$ if, for each sample,
+\begin{equation}\label{eq:public}
+ \frac{d_0 r}{q}\ge\sqrt{\frac{Q_n(\eps^2/(2m);g)}{2\pi}} .
+\end{equation}
+In fact $r/q\ge\eta_{\eps^2/(2m)}(L)/\sqrt2$ suffices.
+\end{theorem}
+\begin{proof}
+Work first with the real $y$ before wrapping or adding the secret.
+Complete the square in
+\[
+ |X-c|^2/s^2+(y-\langle X-c,e\rangle/q)^2/b_0^2
+ =y^2/\alpha^2+(X-c_y)^t H(X-c_y),
+\]
+where $H=s^{-2}I+ee^t/(q^2b_0^2)$ and
+$c_y=c+H^{-1}ey/(qb_0^2)$. Diagonalizing along $e$ gives
+$H^{-1}\succeq r^2 I$ and $(\det H)^{-1/2}=s^n b_0/\alpha$.
+For SIS omit $y$ and put $H=s^{-2}I$, $c_y=c$. Poisson applied to the
+coset $BA+qL$ and to the normalizing sum on $L$ gives the likelihood
+ratio relative to uniform residues and the ideal real error:
+\[
+ \begin{aligned}
+ \mathcal R(A,y)&=\frac1{Z_c}\sum_{w\in L^*}
+ e^{-\pi w^tH^{-1}w/q^2}e^{2\pi i\langle w,BA-c_y\rangle/q},\\
+ Z_c&=\sum_{w\in L^*} e^{-\pi s^2|w|^2}e^{-2\pi i\langle w,c\rangle}.
+ \end{aligned}
+\]
+Indeed the reciprocal lattice is $L^*/q$ and $\det(qL)=q^n\det L$.
+The factor $q^{-n}$ cancels the uniform residue probability; the
+factor $1/b_0$ and the determinant ratio give $1/\alpha$, canceling
+the normalizer in $e^{-\pi y^2/\alpha^2}/\alpha$.
+
+Write $v=\pi(d_0 r/q)^2$, $t=T(2v)$. Under either sufficient condition
+$t\le\eps^2/(2m)$ by Theorem~\ref{thm:mass} or continuity and decrease
+of $T$. Also $Z_c\ge1-T(q^2v)\ge1-t$ since $s\ge r$.
+Average the squared modulus of the numerator over the \emph{uniform}
+residue. Character orthogonality retains precisely pairs with
+$B^t(w-w')\in q\Z^n$, that is, $w-w'\in qL^*$. Drop phases, divide
+the lattice vectors by $d_0$ and complete the square. The result is at
+most
+\[
+ \sum_{d\in qD'}e^{-v|d|^2/2}\sum_{w\in D'}e^{-2v|w+d/2|^2}
+ \le(1+T(q^2v/2))(1+T(2v))\le(1+t)^2.
+\]
+The centered Gaussian sum dominates each translate by Poisson and the
+triangle inequality, and $q^2/2\ge2$. This bound is uniform in $y$.
+Integrating with respect to the ideal real error therefore bounds the
+one-sample second moment by $((1+t)/(1-t))^2$.
+
+For the joint likelihood ratio $\mathcal R_m$, independence multiplies
+the bounds. Taking $t$ to be the largest sample mass, $t\le1/8$ and
+\[
+ \log\E_{\rm ideal}\mathcal R_m^2\le 2m\log\frac{1+t}{1-t}
+ \le\frac{4mt}{1-t^2}\le\frac{128}{63}\eps^2\le\log(1+4\eps^2).
+\]
+For the last step, concavity gives $\log(1+4z)\ge4z\log2$ on
+$[0,1/4]$. The likelihood ratio has mean one, so Cauchy--Schwarz
+gives $\TV\le\tfrac12(\E_{\rm ideal}\mathcal R_m^2-1)^{1/2}\le\eps$.
+Wrapping and adding the secret term cannot increase this distance.
+\end{proof}
+
+\paragraph{Pointwise comparison.}
+The triangle inequality in the same Poisson formula gives, provided $T(v)<1$,
+\[
+ |\mathcal R(A,y)-1|\le\frac{2T(v)}{1-T(v)} .
+\]
+Indeed the numerator and $Z_c$ each differ from one by at most $T(v)$.
+The qualification is necessary: for $D'=\Z$ and $v=1/4$ already
+$T(v)\ge2e^{-1/4}>1$. A separate sufficient condition
+$T(v)\le\eps/(2m)$ ensures the qualification and lets one sum the
+one-sample variation distances, at most $mT(v)/(1-T(v))\le\eps$ for
+a common bound. The proof of \eqref{eq:public} instead uses $T(2v)$,
+not this pointwise estimate.
+
+\paragraph{Equal total error.}
+For $\log m=o(n)$ and $\log(1/\eps)=\tau n+o(n)$, the limiting
+sufficient coefficient for $d_0r/(q\sqrt n)$ in \eqref{eq:public} is
+$L(2\tau)/\sqrt2$ rather than $L(\tau)$ for the pointwise comparison.
+The factor $1/\sqrt2$ comes with a \emph{squared} error budget. At fixed
+or subexponentially small error the coefficient is
+$1/(\pi\sqrt2)<0.225080$; at $2^{-n}$ it is below $0.514079042384$.
+Table~\ref{tab:width} gives finite examples.
+
+\begin{table}[ht]
+\centering
+\caption{Strict upper bounds on sufficient normalized widths using
+the $g$ of Table~\ref{tab:finite}. The right pair is for the entire
+joint law of $m=4096$ public samples.}\label{tab:width}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+& \multicolumn{2}{c}{$d_0\eta_\eps(L)/\sqrt n$}
+& \multicolumn{2}{c}{$d_0r/(q\sqrt n)$ in \eqref{eq:public}}\\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+$n$ & $\eps=2^{-128}$ & $\eps=2^{-n}$ & $\eps=2^{-128}$ & $\eps=2^{-n}$ \\
+\midrule
+128 & 0.593228 & 0.593228 & 0.545419 & 0.545419 \\
+256 & 0.474638 & 0.579309 & 0.416415 & 0.532653 \\
+512 & 0.399991 & 0.570500 & 0.332231 & 0.525218 \\
+1024 & 0.359655 & 0.564988 & 0.279783 & 0.520888 \\
+2048 & 0.340257 & 0.561563 & 0.252358 & 0.518358 \\
+4096 & 0.330484 & 0.559438 & 0.239331 & 0.516869 \\
+8192 & 0.325418 & 0.558123 & 0.232867 & 0.515988 \\
+16384 & 0.322737 & 0.557308 & 0.229575 & 0.515462 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Scope of replacement.}
+Mixing over a common secret distribution preserves the bound. For every
+randomized test of the specified public data and each fixed admissible
+source the acceptance probabilities differ by at most $\eps$. Replacing
+both laws in a difference of probabilities can cost $2\eps$. This
+statement does not cover revealing hidden lifts, conditioning on a rare
+event without additional loss, or constructing independent short vectors.
+It neither supplies a sampler nor justifies a width change in a reduction
+requiring pointwise flatness, and gives no computational hardness claim
+for SIS or LWE.
+
+\section{Limits of the Gaussian estimates}
+
+\paragraph{Information discarded by a shortest-vector bound.}
+The reverse Minkowski problem \cite{RS} uses lower bounds on covolumes
+of all nonzero sublattices in their spans. Keeping only the rank-one
+condition $\lambda_1\ge1$ loses that information. For instance, at
+$v=(\log n)^C$ with $C>0$ fixed, the layer majorant in the proof of
+Theorem~\ref{thm:mass} has a contribution from $a\le vt^2\le a+1$
+of at least $g^n(a/v)^a e^{-a-1}$. This diverges even at $g=1$.
+It is a lower bound on the majorant, not on the true mass under the
+sublattice hypothesis.
+
+\paragraph{Centered Gaussian tails.}
+For $\rho_s(L)=\sum_{x\in L}e^{-\pi|x|^2/s^2}$ let $X$ have these
+normalized weights on $L$. If $t=\pi R^2/s^2>a$, put
+$u=s\sqrt{t/a}$. Comparing weights outside the ball and then applying
+Poisson gives
+\[
+ \begin{aligned}
+ \Pr(|X|\ge R)&\le e^{a-t}\frac{\rho_u(L)-1}{\rho_s(L)}\\
+ &=e^{a-t}\left[\left(\frac ta\right)^a
+ \frac{1+T(\pi d_0^2u^2)}{1+T(\pi d_0^2s^2)}-\frac1{\rho_s(L)}\right].
+ \end{aligned}
+\]
+The subtraction excludes the origin. The theta ratio is at most one.
+The resulting upper bound $e^{a-t}(t/a)^a$ has the correct exponential
+rate at fixed $t/a>1$ without lattice restrictions. Indeed fine cubic
+meshes approximate the continuous Gaussian by Riemann sums to arbitrary
+relative accuracy in each rank. Its tail is
+$\int_t^\infty y^{a-1}e^{-y}\dd y/\Gamma(a)$; the integral over
+$[t,t+1]$ alone has logarithm $a-t+a\log(t/a)+O(\log n)$ after
+normalization. This example uses no determinant constraint.
+
+\section{Reproducibility of the numerical bounds}\label{sec:verify}
+
+The accompanying \texttt{verify.py} uses integers and rational intervals.
+It embeds the numerical inputs; the optional \texttt{--check-tex} flag
+also checks every table entry against the typesetting source.
+It brackets $\pi$ using $16\arctan(1/5)-4\arctan(1/239)$ (the tangent
+addition formula), taking 32 alternating terms and bounding the remainder
+by the first omitted term. For logarithms it extracts powers of two,
+then for $1\le x\le2$ sums $2u^j/j$ through odd $j=79$, where
+$u=(x-1)/(x+1)$. The remaining series lies between zero and
+$2u^{81}/[81(1-u^2)]$. Inputs and outputs of this reduction are rounded
+outward on a $2^{-120}$ grid.
+
+Table~\ref{tab:large} uses the decreasing $\delta$ at each starting
+rank. In Table~\ref{tab:finite} the integer recurrence for $s=P/Q$
+stores $U_j Q^j\prod_{i=1}^j(i+N-3)$. All angular degrees are included.
+The beta moment of $v^i(1-v)^j$ is
+$(A)_i(2p+1)_j/(A+2p+1)_{i+j}$, where
+$(z)_i=\Gamma(z+i)/\Gamma(z)$ also for negative shifts. The four
+error exponents in Table~\ref{tab:width} are $128,n,269,2n+13$ since
+$2m=2^{13}$. The verifier checks the count branch of \eqref{eq:mass}
+at these budgets.
+
+The 48 negative controls are \emph{fixed-input last-place inequalities}:
+in each of eight rows lower one printed result by one unit in its last
+decimal place, holding the inputs fixed. The smaller values fail the
+respective count test, spanning test or one of the four width tests.
+These are not 48 end-to-end runs, optimality tests or lower bounds on
+lattice quantities. Numerical checks of scalar margins do not verify
+analytic inequalities over a continuum; those are proved in the text.
+
+\section*{Author contributions and AI disclosure}
+\begingroup
+\hyphenpenalty=10000
+\raggedright
+Peiwei Wu and Qian Peng conceived the research program, shaped the mathematical framework and proof strategy, and take responsibility for the content of the paper. An AI assistant (Antigravity) contributed to proof exploration, verification scripting, and manuscript drafting.
+\par
+\endgroup
+
+\clearpage
+\begin{thebibliography}{HHKL26}
+\raggedright
+\bibitem[ADRS]{ADRS} D. Aggarwal, D. Dadush, O. Regev and
+N. Stephens-Davidowitz. Solving the shortest vector problem in $2^n$
+time via discrete Gaussian sampling. \emph{Proceedings of STOC}, 2015.
+Full text: \href{https://arxiv.org/abs/1412.7994}{arXiv:1412.7994}.
+
+\bibitem[AS19]{AS19} D. Aggarwal and N. Stephens-Davidowitz.
+An improved constant in Banaszczyk's transference theorem.
+Preprint, July 2019. \href{https://arxiv.org/abs/1907.09020}{arXiv:1907.09020}.
+
+\bibitem[B93]{B93} W. Banaszczyk. New bounds in some transference
+theorems in the geometry of numbers. \emph{Math. Ann.} \textbf{296}
+(1993), 625--635. \href{https://doi.org/10.1007/BF01445125}{doi:10.1007/BF01445125}.
+
+\bibitem[CE]{CE} H. Cohn and N. Elkies. New upper bounds on sphere
+packings I. \emph{Ann. of Math.} \textbf{157} (2003), 689--714.
+\href{https://doi.org/10.4007/annals.2003.157.689}{doi:10.4007/annals.2003.157.689}.
+
+\bibitem[CZ]{CZ} H. Cohn and Y. Zhao. Sphere packing bounds via
+spherical codes. \emph{Duke Math. J.} \textbf{163} (2014), 1965--2002.
+\href{https://doi.org/10.1215/00127094-2738857}{doi:10.1215/00127094-2738857}.
+
+\bibitem[DGS77]{DGS} P. Delsarte, J. M. Goethals and J. J. Seidel.
+Spherical codes and designs. \emph{Geom. Dedicata} \textbf{6} (1977),
+363--388. \href{https://doi.org/10.1007/BF03187604}{doi:10.1007/BF03187604}.
+
+\bibitem[HHKL26]{HHKL26} M. Hhan, J. Kim, S. Kim and T. Laarhoven.
+Superlattice methods for the shortest vector problem and discrete
+Gaussian sampling. \emph{IACR Cryptology ePrint Archive},
+\href{https://eprint.iacr.org/2026/2761}{Report 2026/2761}, November 2026.
+Preprint, \href{https://opencryptology.org/2026/2761.pdf}{full text},
+especially pp.~6 and 142--147.
+
+\bibitem[KL78]{KL} G. A. Kabatyanskii and V. I. Levenshtein.
+Bounds for packings on a sphere and in space. \emph{Problems Inform.
+Transmission} \textbf{14} (1978), 1--17. MR0514023.
+
+\bibitem[K26]{K26} S. D. Kominers. A Fourier consequence for lattice
+kissing numbers and average contacts. Preprint, October 2026.
+\href{https://hexagonmath.org/2610.00021}{Hexagon 2610.00021}.
+
+\bibitem[MR]{MR} D. Micciancio and O. Regev. Worst-case to average-case
+reductions based on Gaussian measures. \emph{SIAM J. Comput.}
+\textbf{37} (2007), 267--302.
+\href{https://doi.org/10.1137/S0097539705447360}{doi:10.1137/S0097539705447360}.
+Lemma numbering follows the
+\href{https://cseweb.ucsd.edu/~daniele/papers/Gaussian.pdf}{author manuscript},
+December 2005.
+
+\bibitem[MS]{MS} S. D. Miller and N. Stephens-Davidowitz.
+Kissing numbers and transference theorems from generalized tail bounds.
+\emph{SIAM J. Discrete Math.} \textbf{33} (2019), 1313--1325.
+\href{https://doi.org/10.1137/18M1210186}{doi:10.1137/18M1210186}.
+Numbering follows \href{https://arxiv.org/abs/1802.05708}{arXiv:1802.05708}, June 2019.
+
+\bibitem[O26]{O26} OpenAI. Exponential growth rate of the Cohn--Elkies
+sphere packing linear program. Chapter~1 of
+\emph{\href{https://cdn.openai.com/pdf/ten-proofs-oai.pdf}{Ten Advances in Mathematics and Theoretical Computer Science}}.
+Research preprint, August 6, 2026, especially Sections 3--4.
+
+\bibitem[R09]{Regev} O. Regev. On lattices, learning with errors,
+random linear codes, and cryptography. \emph{J. ACM} \textbf{56}
+(2009), Article 34. \href{https://doi.org/10.1145/1568318.1568324}{doi:10.1145/1568318.1568324}.
+
+\bibitem[RS]{RS} O. Regev and N. Stephens-Davidowitz.
+A reverse Minkowski theorem. \emph{Ann. of Math.} \textbf{199}
+(2024), 1--49. \href{https://doi.org/10.4007/annals.2024.199.1.1}{doi:10.4007/annals.2024.199.1.1}.
+\end{thebibliography}
+\end{document}
